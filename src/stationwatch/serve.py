@@ -63,4 +63,6 @@ app = gr.Interface(
     description="Predict the probability that a bike-share station will run out of bikes.",
 )
 
-app.launch()
+
+if __name__ == "__main__":
+    app.launch()
