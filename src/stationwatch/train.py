@@ -10,7 +10,12 @@ from stationwatch.data import get_data_splits
 from stationwatch.tracking import log_run
 
 
-def train_model(model_type="logistic", seed=42):
+def train_model(
+    model_type="logistic",
+    seed=42,
+    logistic_c=1.0,
+    rf_trees=100,
+):
     (
         X_train,
         X_val,
@@ -29,11 +34,12 @@ def train_model(model_type="logistic", seed=42):
 
     if model_type == "forest":
         model = RandomForestClassifier(
-            n_estimators=100,
+            n_estimators=rf_trees,
             random_state=seed,
         )
     else:
         model = LogisticRegression(
+            C=logistic_c,
             max_iter=1000,
             random_state=seed,
         )
@@ -46,6 +52,8 @@ def train_model(model_type="logistic", seed=42):
     run_data = {
         "seed": seed,
         "model_type": model_type,
+        "logistic_c": logistic_c,
+        "rf_trees": rf_trees,
         "baseline_f1": baseline_f1,
         "validation_f1": validation_f1,
         "fingerprint": fingerprint,

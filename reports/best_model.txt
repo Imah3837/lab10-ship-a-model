@@ -1,0 +1,24 @@
+Best Model: Logistic Regression
+
+Registry Version:
+v0003
+
+Hyperparameter:
+C = 0.1
+
+Validation F1:
+0.69565
+
+Selection Reason:
+Highest validation F1 score among all experiments.
+
+Experiments Compared:
+- Logistic Regression (C=0.1): 0.69565
+- Logistic Regression (C=1.0): 0.69449
+- Logistic Regression (C=10.0): 0.69012
+- Random Forest (50 trees): 0.65749
+- Random Forest (100 trees): 0.65299
+- Random Forest (200 trees): 0.65866
+
+Production Status:
+Selected for deployment and saved in the model registry as v0003.
